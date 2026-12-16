@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twin Lanterns — Spot the Difference</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #1a1620;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: system-ui, sans-serif;
+      overflow: hidden;
+    }
+    #game-canvas {
+      display: block;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.8), 0 0 0 2px #3a3248;
+      border-radius: 4px;
+    }
+    @media (max-width: 1300px) {
+      #game-canvas {
+        transform: scale(0.9);
+        transform-origin: top center;
+      }
+    }
+    @media (max-width: 1100px) {
+      #game-canvas {
+        transform: scale(0.75);
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas" width="1280" height="720"></canvas>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
