@@ -35,6 +35,19 @@ function copyRecursive(src: string, dest: string) {
   }
 }
 
+function clearDirectory(dir: string) {
+  if (!existsSync(dir)) return;
+  const entries = readdirSync(dir);
+  for (const entry of entries) {
+    const entryPath = join(dir, entry);
+    try {
+      rmSync(entryPath, { recursive: true, force: true });
+    } catch {
+      // tolerate failures per entry (e.g. mount points, permissions)
+    }
+  }
+}
+
 function getAllFiles(dir: string, base: string = ''): string[] {
   const entries = readdirSync(dir, { withFileTypes: true });
   let files: string[] = [];
@@ -58,10 +71,8 @@ function sha256File(path: string): string {
 async function main() {
   console.log('Building dossier...');
 
-  if (existsSync(MAKEFUN_OUTPUT_DIR)) {
-    rmSync(MAKEFUN_OUTPUT_DIR, { recursive: true, force: true });
-  }
   mkdirSync(MAKEFUN_OUTPUT_DIR, { recursive: true });
+  clearDirectory(MAKEFUN_OUTPUT_DIR);
 
   console.log('Copying game/...');
   copyRecursive(GAME_DIR, join(MAKEFUN_OUTPUT_DIR, 'game'));
@@ -102,13 +113,13 @@ async function main() {
 
   for (const file of screenshotFiles) {
     const stat = statSync(join(screenshotDir, file));
-    if (stat.size > CAPS.screenshots_max_bytes) {
-      console.error(`ERROR: Screenshot too large: ${file} (${stat.size} > ${CAPS.screenshots_max_bytes})`);
+    if (stat.size > CAPS.screenshots.max_bytes) {
+      console.error(`ERROR: Screenshot too large: ${file} (${stat.size} > ${CAPS.screenshots.max_bytes})`);
       process.exit(1);
     }
   }
-  if (screenshotFiles.length > CAPS.screenshots_max) {
-    console.error(`ERROR: Too many screenshots: ${screenshotFiles.length} > ${CAPS.screenshots_max}`);
+  if (screenshotFiles.length > CAPS.screenshots.max) {
+    console.error(`ERROR: Too many screenshots: ${screenshotFiles.length} > ${CAPS.screenshots.max}`);
     process.exit(1);
   }
 
